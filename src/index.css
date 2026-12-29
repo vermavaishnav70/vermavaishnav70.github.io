@@ -1,0 +1,288 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-line: var(--line);
+  --color-border: var(--border);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  --animate-accordion-down: accordion-down 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  --animate-accordion-up: accordion-up 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+    opacity: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+    opacity: 1;
+  }
+  to {
+    height: 0;
+    opacity: 0;
+  }
+}
+
+/* ============================================================
+   STRICT ZINC MONOCHROME TOKENS (chanhdai.com x gaureshart)
+   Zero accent picker, zero gradients, zero colored glows.
+   ============================================================ */
+:root,
+[data-theme="light"] {
+  --background: #ffffff;
+  --surface: #fafafa;
+  --surface-2: #f4f4f5;
+  --foreground: #09090b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717b;
+  --line: #e4e4e7;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --accent: #f4f4f5;
+  --accent-foreground: #09090b;
+
+  /* Semantic micro-dots only (6px) */
+  --status-available: #00c758;
+  --status-active: #3080ff;
+
+  /* Monochrome 5-level contribution heatmap */
+  --heat-0: #f4f4f5;
+  --heat-1: #d4d4d8;
+  --heat-2: #a1a1aa;
+  --heat-3: #52525b;
+  --heat-4: #18181b;
+
+  --shadow-modal: 0 20px 50px rgba(9, 9, 11, 0.14);
+  color-scheme: light;
+}
+
+.dark,
+[data-theme="dark"] {
+  --background: #09090b;
+  --surface: #18181b;
+  --surface-2: #27272a;
+  --foreground: #fafafa;
+  --muted: #27272a;
+  --muted-foreground: #9f9fa9;
+  --line: #27272a;
+  --border: #27272a;
+  --border-strong: #3f3f46;
+  --accent: #27272a;
+  --accent-foreground: #fafafa;
+
+  /* Semantic micro-dots only (6px) */
+  --status-available: #00c758;
+  --status-active: #3080ff;
+
+  /* Monochrome 5-level contribution heatmap */
+  --heat-0: #18181b;
+  --heat-1: #3f3f46;
+  --heat-2: #71717a;
+  --heat-3: #a1a1aa;
+  --heat-4: #fafafa;
+
+  --shadow-modal: 0 20px 50px rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
+}
+
+/* View Transition API circular wipe (@skiper-ui/skiper26 pattern) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: var(--line);
+  }
+
+  html {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--background);
+    color: var(--foreground);
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: var(--foreground);
+    color: var(--background);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 1.5px solid var(--foreground);
+    outline-offset: 2px;
+  }
+}
+
+/* ============================================================
+   ARCHITECTURAL GRID PRIMITIVES (chanhdai.com DNA)
+   ============================================================ */
+.screen-line-top,
+.screen-line-bottom {
+  position: relative;
+}
+
+.screen-line-top::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100vw;
+  width: 200vw;
+  height: 1px;
+  background-color: var(--line);
+  pointer-events: none;
+  z-index: 10;
+}
+
+.screen-line-bottom::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -100vw;
+  width: 200vw;
+  height: 1px;
+  background-color: var(--line);
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* 32px diagonal-hatch divider band between sections */
+.stripe-divider {
+  position: relative;
+  height: 2rem;
+  width: 100%;
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  background-image: repeating-linear-gradient(
+    315deg,
+    color-mix(in oklab, var(--line) 56%, transparent) 0,
+    color-mix(in oklab, var(--line) 56%, transparent) 1px,
+    transparent 0,
+    transparent 50%
+  );
+  background-size: 10px 10px;
+}
+
+.stripe-divider::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100vw;
+  width: 200vw;
+  height: 1px;
+  background-color: var(--line);
+  pointer-events: none;
+}
+
+.stripe-divider::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: -100vw;
+  width: 200vw;
+  height: 1px;
+  background-color: var(--line);
+  pointer-events: none;
+}
+
+/* Subtle architectural blueprint dot grid for hero cover strip */
+.dot-grid-bg {
+  background-image: radial-gradient(
+    color-mix(in oklab, var(--foreground) 14%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 14px 14px;
+}
+
+/* Crisp monochrome link underline (@skiper-ui/skiper40 style) */
+.skiper-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  transition: color 0.18s ease;
+}
+
+.skiper-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background-color: var(--foreground);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.skiper-link:hover,
+.skiper-link:focus-visible {
+  color: var(--foreground);
+}
+
+.skiper-link:hover::after,
+.skiper-link:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
